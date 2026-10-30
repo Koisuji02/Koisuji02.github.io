@@ -61,7 +61,7 @@ const Home = () => {
       <section className="hero">
         <div className="hero__glow" />
         <div className="hero__content">
-          <p className="hero__eyebrow">Fullstack + DevOps + Data + Game Dev </p>
+          <p className="hero__eyebrow">AI + Fullstack + DevOps + Data + Game Dev </p>
              <TypewriterTitle
                texts={[
                  'Hello World!',
@@ -77,7 +77,7 @@ const Home = () => {
                pause={1400}
              />
           <p className="hero__subtitle">
-            I'm Mattia Domizio, a curious Computer Engineer who enjoys building and learning new things. You can find here some information about me and some of my projects. Feel free to contact me if you want to collaborate or just say hi!
+            I'm Mattia Domizio, a curious Computer Engineer who enjoys building and learning new things, currently working as an AI Software Engineer at Target Reply. You can find here some information about me and some of my projects. Feel free to contact me if you want to collaborate or just say hi!
             <span className="hero__ps">
               <br />
               <em>
