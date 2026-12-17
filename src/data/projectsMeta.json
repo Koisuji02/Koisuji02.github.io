@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-07-23T23:35:04.170Z",
+  "generatedAt": "2026-12-17T22:05:37.388Z",
   "didactic": [
     {
       "full_name": "Koisuji02/JavaProgrammazioneOggetti",
@@ -265,6 +265,21 @@
       "readmeDescription": "Workshop exercises for the course of \"Software Engineering II\" at Politecnico di Torino, Italy",
       "readmeCover": "cover.png",
       "coverUrl": "https://raw.githubusercontent.com/Koisuji02/SoftwareEngineeringII/main/cover.png"
+    },
+    {
+      "full_name": "Koisuji02/full-stack-open-submissions",
+      "name": "full-stack-open-submissions",
+      "html_url": "https://github.com/Koisuji02/full-stack-open-submissions",
+      "default_branch": "main",
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "readmeTitle": "Full Stack Open - Submissions",
+      "readmeDescription": "",
+      "readmeCover": "cover.jpg",
+      "coverUrl": "https://raw.githubusercontent.com/Koisuji02/full-stack-open-submissions/main/cover.jpg"
     }
   ],
   "personal": [
