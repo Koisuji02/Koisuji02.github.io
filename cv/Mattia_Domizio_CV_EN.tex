@@ -2,11 +2,11 @@
 % !TEX encoding = UTF-8 Unicode
 %
 % Mattia Domizio - CV (EN)
-% Layout adapted from Luigi Gonnella's template
+% Target: Software / DevOps and AI engineering roles in Canton Ticino
 %
 \documentclass[10pt,a4paper]{article}
 
-\usepackage[a4paper,top=1cm,bottom=1cm,left=1.6cm,right=1.6cm]{geometry}
+\usepackage[a4paper,top=1.5cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -17,260 +17,199 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{parskip}
-\usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
+
+% Keep the text of the PDF readable for applicant tracking systems
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{
+  pdftitle={Mattia Domizio - CV},
+  pdfauthor={Mattia Domizio},
+  pdfsubject={Software and DevOps Engineer, AI Engineer}
+}
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{linkblue}{HTML}{1D5FA8}
+
+% --- Headline -------------------------------------------------------------
+% Put first the role you are applying for:
+%   DevOps / backend jobs: Software \& DevOps Engineer | AI Engineer
+%   AI jobs:               AI Engineer | Software \& DevOps Engineer
+\newcommand{\headline}{Software \& DevOps Engineer \,$|$\, AI Engineer}
 
 % --- Section formatting ---------------------------------------------------
 \titleformat{\section}
-  {\Large\bfseries\MakeUppercase}
-  {}{0pt}{}[\vspace{-6pt}\hrulefill]
-\titlespacing*{\section}{0pt}{10pt}{6pt}
+  {\large\bfseries\color{accent}}
+  {}{0pt}{}[{\vspace{1pt}{\color{accent}\hrule height 0.6pt}}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
 % --- Helpers --------------------------------------------------------------
+% \entry{title}{organisation}{dates}{body}
 \newcommand{\entry}[4]{%
-  \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
-    \textbf{#1} & #3 \\
-    \textit{#2} & \\
-  \end{tabularx}\vspace{-4pt}
-  \ifx&#4&\else\par#4\fi
+  \textbf{#1}, #2\hfill #3\par
+  #4\par\vspace{5pt}%
 }
 
-\newcommand{\simpleentry}[3]{%
-  \noindent\begin{tabularx}{\linewidth}{@{}X r@{}}
-    \textbf{#1} & #3 \\
-    \textit{#2} & \\
-  \end{tabularx}\vspace{2pt}
+% \clients{names}: plain subtitle under a job title
+\newcommand{\clients}[1]{{\small\color{black!65}Clients: #1}\par}
+
+% Coloured link: \link{url}{text}. \repo{repository}{text} points to GitHub
+\newcommand{\link}[2]{\href{#1}{\color{linkblue}#2}}
+\newcommand{\repo}[2]{\link{https://github.com/Koisuji02/#1}{#2}}
+
+% \project{name}{repository}{dates}{description and stack}
+\newcommand{\project}[4]{%
+  \textbf{\repo{#2}{#1}} (#3): #4\par\vspace{3pt}%
 }
 
-\setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=0pt,parsep=0pt}
+\newcommand{\skill}[2]{\textbf{#1} & #2 \\}
+\setlength{\extrarowheight}{2pt}
 
-% --- Header ---------------------------------------------------------------
+\setlist[itemize]{label=\textbullet,leftmargin=1.2em,topsep=2pt,itemsep=2.5pt,parsep=0pt}
+
 \begin{document}
 
+% --- Header ---------------------------------------------------------------
 \begin{center}
-  {\Huge\bfseries Mattia Domizio}\\[2pt]
-  {\itshape AI Software Engineer \,$|$\, Computer Engineer \,$|$\, Data Engineer}\\[6pt]
+  {\Huge\bfseries Mattia Domizio}\\[4pt]
+  {\large\color{accent}\headline}\\[6pt]
   \small
-  \faEnvelope[regular]\, \href{mailto:mat.dom1609job@gmail.com}{mat.dom1609job@gmail.com}\quad
-  \faPhone\, +39 3899014089\quad
-  \faLink\, \href{https://koisuji02.github.io/}{koisuji02.github.io}\\[2pt]
-  \faLinkedin\, \href{https://linkedin.com/in/mattia-domizio-7a07b628b}{linkedin.com/in/mattia-domizio-7a07b628b}\quad
-  \faGithub\, \href{https://github.com/Koisuji02}{github.com/Koisuji02}\\[2pt]
-  \faPassport\, \textbf{EU Citizenship (Italian)}
+  Turin, Italy \,$|$\, +39 389 901 4089 \,$|$\,
+  \href{mailto:mat.dom1609job@gmail.com}{mat.dom1609job@gmail.com} \,$|$\,
+  \link{https://koisuji02.github.io/}{koisuji02.github.io}\\[2pt]
+  \link{https://linkedin.com/in/mattia-domizio}{linkedin.com/in/mattia-domizio} \,$|$\,
+  \link{https://github.com/Koisuji02}{github.com/Koisuji02}\\[2pt]
+  EU citizen, eligible for a Swiss G or B permit \,$|$\, \textbf{Can live near the Ticino border from day one, or relocate}
 \end{center}
 
-% --- Summary --------------------------------------------------------------
-\section*{Summary}
-Computer Engineer, MSc in Computer Engineering \textbf{(Software track)} from Politecnico di Torino
-(\textbf{110/110 cum laude}), with hands-on experience across \textbf{full-stack web development},
-\textbf{distributed systems}, \textbf{data engineering} and \textbf{low-level system and GPU programming}.
-The Software track shaped a strong \textbf{DevOps}/\textbf{DevSecOps}, \textbf{Cloud Native} and
-\textbf{Kubernetes} background, delivering across both \textbf{Waterfall} and \textbf{Agile/Scrum} methodologies
-with close attention to \textbf{semantic versioning}, \textbf{well-defined APIs} and \textbf{SLOs/SLAs}.
-After an \textbf{external thesis and internship at Target Reply} on \textbf{BI-as-code} tooling, I am now an
-\textbf{AI Software Engineer} there, building a \textbf{BI frontend parsing} technology for
-\textbf{cross-platform BI migrations} and \textbf{conversational BI}.
+% --- Profile --------------------------------------------------------------
+\section*{Profile}
+Software and DevOps engineer with a focus on AI, MSc in Computer Engineering (110/110 cum laude).
+I build cloud-native services with Java, Kotlin, Spring Boot, Kafka and Kubernetes, and I connect AI agents
+to enterprise systems through MCP servers and ontologies, following agentic governance practices.
+I work on projects for banking and industrial clients, in Agile (Scrum) and Waterfall teams, and I am used to both
+AI-centred work and environments where AI is restricted for security and privacy.
+
+Outside work I love video games, anime, manga, films and TV series, and I train regularly. In an age of
+subscriptions, I also spend my free time preserving games, anime, series and films in their physical editions.
 
 % --- Education ------------------------------------------------------------
 \section*{Education}
 
-\entry{MSc in Computer Engineering (LM-32): Software Track}{Politecnico di Torino}{2024 -- 07/2026}{%
-\textbf{110/110 cum laude} (graduated July 24, 2026)}
+\entry{MSc in Computer Engineering, Software track}{Politecnico di Torino}{2024 -- 07/2026}{%
+\textbf{110/110 cum laude}. Thesis with Target Reply on a data processing workflow with end-to-end lineage,
+available on \link{https://koisuji02.github.io/}{my website}. It also hosts the notes I took entirely by hand
+throughout my degree and used to prepare my exams, now shared for free through Telegram groups to help all
+Politecnico di Torino students who come after me.}
 
-\entry{BSc in Computer Engineering (L-08)}{Politecnico di Torino}{2021 -- 2024}{%
-\textbf{107/110}}
-
-\entry{Scientific High School Diploma}{Liceo Scientifico Cattaneo, Turin}{2021}{%
-\textbf{100/100}}
-
-\simpleentry{Cambridge B2 First Certificate}{English language certification}{2020}
+\entry{BSc in Computer Engineering}{Politecnico di Torino, 107/110}{2021 -- 2024}{}
 
 % --- Work Experience ------------------------------------------------------
-\section*{Work Experience}
+\section*{Work experience}
 
-\entry{AI Software Engineer}{Target Reply S.r.l.: clients Intesa Sanpaolo and CNH}{09/2026 -- Present}{%
+\entry{Software \& DevOps + AI Engineer}{Target Reply}{09/2026 -- Present}{%
+\clients{Intesa Sanpaolo, CNH Industrial, Fastweb}
 \begin{itemize}
-  \item Developing a \textbf{BI frontend parsing} technology that extracts dashboards, reports and their
-        semantics from \textbf{MicroStrategy}, \textbf{SAS Visual Analytics}, \textbf{IBM Cognos} and \textbf{Tableau}.
-  \item Using it to automate \textbf{migrations between BI technologies} and to enable \textbf{conversational BI},
-        generating artifacts specialized for each target technology (currently \textbf{Power BI} and \textbf{Qlik}).
+  \item \textbf{Conversational BI platform.} An agentic BI platform that combines LLMs with BI-as-code, built for an Italian
+bank with a very large data warehouse. The agent, developed with Google ADK, relies on two \textbf{MCP servers}. One
+explores the data through SQL and DAX queries, working on metadata only to respect banking privacy. The other, which I
+built myself, generates downloadable Power BI, Qlik and Looker artifacts with the compiler approach of NEO.
+The platform runs on \textbf{Google Cloud} (GKE, with Cloud Trace to follow each request) and also on the clients' own
+machines, on \textbf{Kubernetes} with Helm and OpenTelemetry, an A2A orchestrator, and MLflow for testing and
+agentic governance.
+  \item \textbf{NEO, a compiler for BI migrations.} A colleague and I conceived NEO and are now part of the team behind it.
+It parses dashboards and reports from one BI platform (MicroStrategy, SAS Visual Analytics, IBM Cognos, Tableau) and
+regenerates them for another, such as Power BI or Qlik. In only five months it generated an internal value of up to
+\textbf{EUR 1M in projects}, and we use it on client migrations.
+I develop its components in \textbf{Python} and FastMCP, and its services and infrastructure with \textbf{Java Spring,
+Kotlin, Kafka, Debezium and Kubernetes}. It supports PL/SQL and can be deployed on Azure, Google Cloud, AWS or
+on-premises machines.
 \end{itemize}}
 
-\entry{Data Engineer Intern: External Thesis Project}{Target Reply S.r.l.}{02/2026 -- 07/2026}{%
+\entry{Software, AI \& Data Engineer Intern}{Target Reply}{02/2026 -- 08/2026}{%
+\clients{CNH Industrial, Fastweb, Amplifon}
 \begin{itemize}
-  \item Took part in the development of a metadata governance platform as part of the master's thesis project,
-        building \textbf{BI-as-code} tooling on top of \textbf{DataHub} metadata.
-  \item Designed and implemented an \textbf{MCP server} generating versionable Power BI semantic models/reports
-        (PBIP) and \textbf{NEO}, a cross-platform BI frontend orchestrator (see Projects).
+  \item \textbf{MSc thesis.} I contributed to a metadata governance platform based on \textbf{DataHub}, with column-level
+lineage from Snowflake to dbt to Power BI. On the thesis demo domain, documented metadata grew from 4\% to 96\% and
+impact analysis dropped from about one hour to under one minute.
+  \item \textbf{MCP and NEO.} I designed and built a \textbf{Python / FastMCP} server with 25 tools that lets LLM agents query
+and enrich the catalogue and generate versioned Power BI reports. From there came the first version of NEO, an
+orchestrator that treats MicroStrategy, Qlik and Power BI dashboards as code to be compiled across platforms.
+  \item \textbf{Cloud deployment.} I deployed the governance platform on \textbf{Azure} and \textbf{Google Cloud}, with
+infrastructure in \textbf{Terraform}, Helm charts on Kubernetes, GitOps releases with \textbf{Argo CD} and Argo Rollouts,
+and OpenTelemetry.
 \end{itemize}}
 
-\entry{University Tutor}{Politecnico di Torino}{02/2025 -- 07/2025}{%
-\begin{itemize}
-  \item Supported undergraduate students with lab exercises and code reviews on
-        the OOP course (Java).
-\end{itemize}}
+\entry{University Tutor, Object-Oriented Programming (Java)}{Politecnico di Torino}{02/2025 -- 07/2025}{%
+I supported undergraduate students in the lab and reviewed their code, alongside my MSc. I had already worked as a
+private tutor from 2020 to 2024.}
 
-% --- Skills ---------------------------------------------------------------
-\section*{Skills}
-
-\textbf{Languages}\\
-Python, Rust, C, C++, Java, Kotlin, TypeScript, JavaScript, Bash, Powershell, GDScript, CUDA, SQL, HTML5, CSS3, Assembly Script (ARM, x86-64, RISC-V, 32), Scala, LaTeX
-
-\vspace{4pt}
-\textbf{Frontend \& UI}\\
-React, React Router, Redux Toolkit, Vite, Next.js, Bootstrap, TailwindCSS, Qt
-
-\vspace{4pt}
-\textbf{Backend \& APIs}\\
-Node.js, Express, Flask, Django, OpenAPI / Swagger, REST, JWT, Postman, .NET, Spring, Spring Boot, Model Context Protocol (MCP), GraphQL, gRPC, HTTP/2, WebSockets, SSE, OAuth2 / OIDC (Keycloak), MQTT, Kafka, PayPal API
-
-\vspace{4pt}
-\textbf{Data \& Databases}\\
-PostgreSQL, MySQL, SQLite, CloudNativePG, MongoDB, Redis, Apache Hadoop, Apache Spark, DataHub, Debezium (CDC),
-Power BI, Pandas, NumPy, Matplotlib, PyTorch, TensorFlow, Databricks, Snowflake, dbt, Elasticsearch, Qlik, MicroStrategy,
-SAS Visual Analytics, IBM Cognos, Tableau
-
-\vspace{4pt}
-\textbf{Cloud \& DevOps}\\
-Docker, Kubernetes, Argo CD (GitOps), Strimzi, Git, GitHub, GitLab, GitHub Actions, AWS, Azure, CMake, Helm, Gradle, NPM, SonarQube
-
-\vspace{4pt}
-\textbf{Game Dev \& Design}\\
-Godot Engine, Figma, GIMP, NVIDIA tooling
-
-\vspace{4pt}
-\textbf{OS \& Tooling}\\
-Linux, Windows, Arch, Nix, WireGuard
-
-% --- Additional -----------------------------------------------------------
-\section*{Additional}
-
-\textbf{Languages}
-\begin{itemize}
-  \item Italian (Native)
-  \item English (\textbf{B2 First Cambridge})
-\end{itemize}
-
-\vspace{4pt}
-\textbf{Certifications \& Events}
-\begin{itemize}
-  \item \textbf{SAS Hackathon Boot Camp}, Milan, 2026 (SAS Innovate on Tour): completed hands-on data
-        \& AI challenges on \textbf{SAS Viya} in the SAS Cloud (Azure), spanning the full data and AI life cycle.
-\end{itemize}
+\entry{Weekend Fruit and Vegetable Clerk}{Conad (Gabrielis S.r.l.), Turin}{11/2023 -- 02/2024}{%
+Weekend shifts during my BSc.}
 
 % --- Projects -------------------------------------------------------------
 \section*{Projects}
 
-\entry{PBIP MCP Server: Power BI BI-as-code Generator}{Model Context Protocol (MCP), Python, Power BI (PBIP), JSON Schema, DataHub, LLM Agents}{2026}{%
-\begin{itemize}
-  \item Built an \textbf{MCP server} that generates versionable Power BI semantic models and reports in
-        \textbf{PBIP} format, implementing the \textbf{BI-as-code} paradigm.
-  \item Supports three ingestion paths: a \textbf{JSON IR} produced by external frontend tooling, an existing
-        PBIP project (parsed, modified and validated against official \textbf{JSON Schemas} with custom
-        consistency checks), or metadata ingested into \textbf{DataHub}.
-  \item Implemented an \textbf{agentic} component that inspects business KPIs and resolves them against
-        DataHub's metadata context to automatically populate the semantic model.
-  \item Developed at \textbf{Target Reply} as part of the master's thesis project.
-\end{itemize}}
+\project{EuroTransit}{EuroTransit}{2026}{cloud-native train ticket marketplace, the capstone of the Cloud Programming
+and Operations course, built by a \textbf{team of five} with an Agile approach. Six \textbf{Kotlin / Spring Boot}
+microservices run on \textbf{Azure Kubernetes Service}, where payments and seat booking follow an asynchronous
+\textbf{Kafka} saga on PostgreSQL. Releases go through GitHub Actions and Argo CD, with canaries that roll back
+automatically on Prometheus metrics. The live cluster passed eight chaos experiments, including a database failover
+with no data loss.}
 
-\entry{NEO: BI Frontend Orchestrator}{Model Context Protocol (MCP), Python, Power BI, MicroStrategy, Qlik, BI-as-code}{2026}{%
-\begin{itemize}
-  \item Designed an orchestrator that converts BI/data frontends into a \textbf{BI-as-code} paradigm, making
-        them versionable and automatable.
-  \item Implemented automatic \textbf{cross-platform migrations} between BI technologies (currently
-        \textbf{MicroStrategy}, \textbf{Qlik} and \textbf{Power BI}), with an architecture built for
-        continuous extension to new platforms.
-  \item Built custom \textbf{MCP tools} for day-to-day governance and operation of the supported frontend
-        platforms (creating/editing dashboards, auditing and enforcing standards).
-  \item Developed at \textbf{Target Reply} as part of the master's thesis project.
-\end{itemize}}
+\project{Participium}{Participium}{2026}{platform to report urban issues to the city of Turin, developed in an Agile
+team. TypeScript, React, Python, Docker, Redis.}
 
-\entry{EuroTransit: Cloud-Native Train Ticket Marketplace}{Kubernetes, Helm, Docker, Argo CD (GitOps), Kotlin, Spring Boot, Kafka, Strimzi, Debezium, CloudNativePG, React, Vite, TypeScript}{2026}{%
-\begin{itemize}
-  \item Team capstone project (4 members) for \textbf{Cloud Programming and Operations} at Politecnico di
-        Torino: a Kubernetes-native train-ticket marketplace (browsing, booking, seat reservation, PayPal
-        payments) proving operational behaviour under partial failure.
-  \item Implemented the \textbf{money path} as a fully asynchronous, orchestrated \textbf{Kafka} saga
-        (Kotlin/Spring Boot) with a \textbf{transactional outbox} drained by \textbf{Debezium} CDC, atomic
-        never-oversell seat reservation and idempotent, exactly-once payment authorization/capture.
-  \item Structured as a two-repository \textbf{GitOps} model (application + configuration) continuously
-        reconciled by \textbf{Argo CD} on \textbf{CloudNativePG}-backed, Helm-templated services with
-        progressive delivery (canary, blue/green).
-  \item Built the \textbf{React / Vite / TypeScript} storefront with Keycloak OAuth2 PKCE auth and live saga
-        tracking over SSE.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/EuroTransit}{link}
-\end{itemize}}
+\project{Ruggine}{RuggineChatRust}{2025}{secure real-time chat with private and group conversations. Rust, Tokio,
+WebSockets, React.}
 
-\entry{Godot Shader Pipeline Warm-Up}{Godot Engine, GDScript, GDShader, Graphics Pipeline, Benchmarking}{2025 -- 2026}{%
-\begin{itemize}
-  \item Designed and implemented a \textbf{deterministic shader pipeline warm-up workflow}
-        in Godot to reduce first-use stutter at runtime.
-  \item Ran benchmarks comparing cold vs.\ warmed-up runs and documented results in a
-        dedicated \textbf{report.pdf}.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/GodotShaderWarmup}{link}
-\end{itemize}}
+\project{GeoControl}{GeoControl}{2025}{monitoring service for environmental sensors. TypeScript, REST, OpenAPI, Docker.}
 
-\entry{Participium: Civic Reporting Platform}{Full-stack Web (TypeScript, Python, React, JavaScript, HTML, CSS), Software Engineering (Swagger / OpenAPI, Docker, Bash, Redis), Agile (YouTrack)}{2026}{%
-\begin{itemize}
-  \item Civic reporting platform for the city of Turin: citizens submit reports on urban
-        issues and municipal officers triage and manage them.
-  \item Exam project for \textbf{Software Engineering II} at Politecnico di Torino.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/Participium}{link}
-\end{itemize}}
+\project{Shader Warm-Up}{GodotShaderWarmup}{2025 -- 2026}{shader pre-compilation that reduces stutter in games, with
+benchmarks. Godot, GDScript, C++.}
 
-\entry{GeoControl}{REST APIs, TypeScript, React, JavaScript, HTML, CSS, Docker, Swagger / OpenAPI}{2025}{%
-\begin{itemize}
-  \item Monitoring system for heterogeneous sensors (position, temperature, pressure,
-        humidity, gas concentration and other geo-environmental variables).
-  \item Designed the REST API surface and the underlying data model; full documentation
-        shipped under the \texttt{/doc} folder.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/GeoControl}{link}
-\end{itemize}}
+\project{Stuff Happens}{StuffHappens}{2025}{web card game with login and match history. React, Node.js, Express, SQLite.}
 
-\entry{Ruggine: Rust Chat App}{Rust, Tokio, WebSockets, React, JavaScript, HTML, CSS}{2025}{%
-\begin{itemize}
-  \item Built a \textbf{secure messaging system} in Rust with private and group chats.
-  \item Exam project for \textbf{System and Device Programming} (\textit{Programmazione di Sistema} course) at Politecnico di Torino.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/RuggineChatRust}{link}
-\end{itemize}}
+\project{Film Manager}{FilmManagerService}{2024 -- 2025}{REST service for a film catalogue. JavaScript, OpenAPI, JSON Schema.}
 
-\entry{Stuff Happens}{React, Node.js, Express, SQLite, JWT, JavaScript, HTML, CSS}{2025}{%
-\begin{itemize}
-  \item Web-based card game where players guess the position of a new ``bad luck''
-        card relative to three known cards, scoring on a custom \textit{bad luck index}.
-  \item Features \textbf{user authentication}, game history tracking and a
-        travel-mishap themed deck (``Unlucky Holidays'').
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/StuffHappens}{link}
-\end{itemize}}
+\project{PAC-MAN}{PAC-MAN}{2023 -- 2024}{the classic game on an LPC1768 board. C, ARM Assembly.}
 
-\entry{Film Manager Service}{REST APIs, Swagger / OpenAPI, JSON Schema, JavaScript, Postman}{2024 -- 2025}{%
-\begin{itemize}
-  \item REST service to manage a film catalogue, with an \textbf{OpenAPI/Swagger}
-        specification, \textbf{JSON Schemas} for payload validation and a Postman
-        collection covering the main flows.
-  \item Exam Call 1 project (\textbf{Distributed Systems}).
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/FilmManagerService}{link}
-\end{itemize}}
+\textbf{Smaller projects}: \repo{PersonalWebsite_Blog}{blog template} (Flask),
+\repo{PowerBI-Project}{survey report} (Power BI), \repo{CalcoloCodiceFiscale}{Italian tax code calculator} (Python),
+\repo{TransposedMatrix}{matrix transposition} (MIPS Assembly, C, Python).\par\vspace{3pt}
 
-\entry{PAC-MAN on LPC1768}{ARM Assembly, C, Embedded C}{2023 -- 2024}{%
-\begin{itemize}
-  \item Ported PAC-MAN to the \textbf{LPC1768} board using ARM \textbf{assembly} and C,
-        targeting the on-board peripherals.
-  \item Exam project for \textbf{Computer Architectures} at Politecnico di Torino.
-  \item \textbf{GitHub}: \href{https://github.com/Koisuji02/PAC-MAN}{link}
-\end{itemize}}
+\textbf{Nox Prospera}: physical and digital card game I am creating with a friend. Godot, game design.\par\vspace{3pt}
 
-% --- Other Experiences ----------------------------------------------------
-\section*{Other Experiences}
+\project{OneTracker}{OneTracker}{2026}{tracker for shows, books and games, published on Google Play and web. TypeScript,
+Capacitor, Claude Code.}
 
-\begin{itemize}
-  \item \textbf{Private Tutor} - Academic support and homework assistance (2020 -- 2024)
-  \item \textbf{Weekend Fruit \& Vegetable Clerk} - Gabrielis S.r.l. (11/2023 -- 02/2024)
-  \item \textbf{Election Poll Worker} - Comune di Torino (09/2022)
-  \item \textbf{Assistant Coach} - A.S.D. Pozzomaina (10/2017 -- 06/2019)
-\end{itemize}
+\project{SteamAll}{SteamAll}{2026}{open source desktop app that brings every game into Steam. C\#, .NET, Avalonia,
+Claude Code.}
+
+% --- Skills ---------------------------------------------------------------
+\section*{Technical skills}
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\skill{Languages}{Java, Kotlin, Python, TypeScript, JavaScript, SQL, PL/SQL, Bash, Rust, C, C++, C\#}
+\skill{Web, backend}{Spring Boot, Kafka, REST, OpenAPI, OAuth2 / OIDC (Keycloak), Node.js, React}
+\skill{Cloud, DevOps}{Kubernetes, Docker, Helm, Terraform, Argo CD, Argo Rollouts, GitHub Actions, Azure (AKS), Google Cloud (GKE), Linux, Git}
+\skill{Observability}{OpenTelemetry, Prometheus, Grafana, Tempo, Cloud Trace, SLOs, k6, Chaos Mesh}
+\skill{AI}{MCP (FastMCP), Google ADK, A2A, LLM agents, MLflow, Claude Code, ontologies, PyTorch}
+\skill{Data and BI}{PostgreSQL, MySQL, MongoDB, Redis, Debezium, Snowflake, dbt, DataHub, Power BI (DAX), Qlik, Looker}
+\skill{Methods}{Agile (Scrum), Waterfall, automated testing (JUnit, Testcontainers), code review}
+\end{tabularx}
+
+% --- Certifications and languages -----------------------------------------
+\section*{Certifications and languages}
+\textbf{In preparation}: Claude Certified Architect (Foundations, then Professional) and Claude Certified
+Developer (Foundations), Anthropic.\par\vspace{3pt}
+\textbf{Certificates of completion}: Full Stack Open, University of Helsinki (2026). Claude 101 and AI Fluency: Framework
+and Foundations, Claude Academy, Anthropic (2026).\par\vspace{3pt}
+\textbf{Other}: MongoDB SI Associate (2026). SAS Hackathon Boot Camp, Milan (2026).\par\vspace{3pt}
+\textbf{Languages}: Italian (native), English (B2, Cambridge B2 First), German (beginner, currently learning).
 
 \end{document}
